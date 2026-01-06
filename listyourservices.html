@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Service | ServiLocal Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); }
+
+        /* --- NAVIGATION (Consistent) --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 8%; background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; }
+        .btn-nav { background: var(--primary); color: white !important; padding: 0.6rem 1.5rem; border-radius: 10px; }
+
+        /* --- HERO SECTION --- */
+        .onboarding-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 90vh;
+            align-items: center;
+            padding: 0 8%;
+            gap: 60px;
+        }
+
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero-text p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px; }
+
+        .benefit-list { list-style: none; margin-bottom: 40px; }
+        .benefit-list li { margin-bottom: 15px; display: flex; align-items: center; font-weight: 600; }
+        .benefit-list li::before { content: '✓'; color: #10b981; margin-right: 15px; font-weight: 900; }
+
+        /* --- REGISTRATION FORM --- */
+        .form-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .form-container h2 { margin-bottom: 25px; font-size: 1.8rem; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus { border-color: var(--primary); background: white; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        /* --- TRUST SECTION --- */
+        .trust-section { background: white; padding: 80px 8%; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+        .stat-item h3 { font-size: 2.5rem; color: var(--primary); }
+        .stat-item p { color: var(--text-muted); font-weight: 600; }
+
+        /* --- FOOTER (Consistent) --- */
+        footer { background: #1e293b; color: white; padding: 60px 8% 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 40px; }
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; opacity: 0.7; cursor: pointer; }
+
+        @media (max-width: 992px) {
+            .onboarding-hero { grid-template-columns: 1fr; padding-top: 50px; text-align: center; }
+            .benefit-list li { justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">ServiLocal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="category.html">Categories</a></li>
+            <li><a href="howitworks.html">How it Works</a></li>
+            <li><a href="listyourservices.html" class="btn-nav">List Your Service</a></li>
+        </ul>
+    </nav>
+
+    <section class="onboarding-hero">
+        <div class="hero-text">
+            <h1>Grow your business with ServiLocal.</h1>
+            <p>Join 10,000+ professionals getting booked by local customers every day.</p>
+            
+            <ul class="benefit-list">
+                <li>Set your own rates and schedule</li>
+                <li>Zero commission on your first 5 jobs</li>
+                <li>Access to a verified customer base</li>
+                <li>24/7 dedicated pro support</li>
+            </ul>
+        </div>
+
+        <div class="form-container">
+            <h2>Get Started Today</h2>
+            <form id="proForm" onsubmit="handleSignup(event)">
+                <div class="input-group">
+                    <label>Business or Full Name</label>
+                    <input type="text" placeholder="e.g. Smith & Sons Plumbing" required>
+                </div>
+                <div class="input-group">
+                    <label>Service Category</label>
+                    <select required>
+                        <option value="">Select your specialty</option>
+                        <option>Plumbing</option>
+                        <option>Electrician</option>
+                        <option>Home Cleaning</option>
+                        <option>Landscaping</option>
+                        <option>HVAC</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="name@business.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Work Phone</label>
+                    <input type="tel" placeholder="+1 (555) 000-0000" required>
+                </div>
+                <button type="submit" class="btn-submit">Create Pro Account</button>
+            </form>
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 15px;">
+                By clicking, you agree to our Terms of Service.
+            </p>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <h2>Built for Professionals</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>$4.2M</h3>
+                <p>Paid to Pros Monthly</p>
+            </div>
+            <div class="stat-item">
+                <h3>150k+</h3>
+                <p>Successful Bookings</p>
+            </div>
+            <div class="stat-item">
+                <h3>4.8/5</h3>
+                <p>Average Pro Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 20px;">ServiLocal</div>
+                <p style="opacity: 0.7;">The world's most reliable platform to find local experts for any task. Reliable, vetted, and affordable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul><li>About Us</li><li>Careers</li><li>Contact</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul><li>Home Repair</li><li>Cleaning</li><li>Wellness</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <ul><li>Instagram</li><li>Twitter</li><li>LinkedIn</li></ul>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.5;">
+            &copy; 2026 ServiLocal Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        function handleSignup(event) {
+            event.preventDefault();
+            const btn = document.querySelector('.btn-submit');
+            btn.innerText = "Creating Account...";
+            btn.style.opacity = "0.7";
+
+            // Simulate API call
+            setTimeout(() => {
+                alert("Welcome to the team! Our onboarding specialist will contact you shortly.");
+                btn.innerText = "Create Pro Account";
+                btn.style.opacity = "1";
+                document.getElementById('proForm').reset();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

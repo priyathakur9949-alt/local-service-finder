@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it Works | ServiLocal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #f59e0b;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION (Consistent) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .page-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* --- HOW IT WORKS STEPS --- */
+        .steps-container { padding: 100px 8%; }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+
+        .step-row:nth-child(even) { flex-direction: row-reverse; }
+
+        .step-image {
+            flex: 1;
+            background: #e2e8f0;
+            height: 400px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .step-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .step-text { flex: 1; }
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .step-text h2 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+        .step-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+
+        /* --- FAQ SECTION --- */
+        .faq-section { background: white; padding: 100px 8%; }
+        .faq-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .faq-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: var(--bg-body);
+            border: 1px solid #e2e8f0;
+        }
+
+        .faq-card h4 { margin-bottom: 10px; font-size: 1.1rem; color: var(--primary); }
+
+        /* --- FOOTER (Consistent) --- */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 60px 8% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; opacity: 0.7; cursor: pointer; }
+        .footer-col ul li:hover { opacity: 1; }
+
+        @media (max-width: 768px) {
+            .step-row, .step-row:nth-child(even) { flex-direction: column; text-align: center; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">ServiLocal</a>
+        <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+            <li><a href="category.html">Categories</a></li>
+            <li><a href="howitworks.html">How it Works</a></li>
+            <li><a href="listyourservices.html" class="btn-nav">List Your Service</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>How ServiLocal Works</h1>
+        <p>Connecting you with local experts in just three simple steps. Safe, fast, and reliable.</p>
+    </header>
+
+    <main class="steps-container">
+        
+        <div class="step-row">
+            <div class="step-image">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Search">
+            </div>
+            <div class="step-text">
+                <span class="step-number">1</span>
+                <h2>Search for a Service</h2>
+                <p>Enter the service you need and your current location. Our intelligent matching engine filters through thousands of vetted professionals to find the best matches near you.</p>
+                <p>Filter by rating, price range, and availability to find exactly what you're looking for.</p>
+            </div>
+        </div>
+
+        <div class="step-row">
+            <div class="step-image">
+                <img src="https://images.unsplash.com/photo-1573161158365-597e00397e5a?auto=format&fit=crop&w=600&q=80" alt="Compare">
+            </div>
+            <div class="step-text">
+                <span class="step-number">2</span>
+                <h2>Compare & Book</h2>
+                <p>View detailed profiles, past work photos, and verified customer reviews. Once you find the right pro, you can chat directly or book a slot instantly through our platform.</p>
+                <ul style="margin-left: 20px; color: var(--text-muted);">
+                    <li>Verified Background Checks</li>
+                    <li>Secure In-App Messaging</li>
+                    <li>Transparent Pricing</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-row">
+            <div class="step-image">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2959210?auto=format&fit=crop&w=600&q=80" alt="Relax">
+            </div>
+            <div class="step-text">
+                <span class="step-number">3</span>
+                <h2>Get it Done</h2>
+                <p>The professional arrives at your doorstep and completes the job. Payment is held securely and only released when you confirm you're 100% satisfied with the work.</p>
+                <p>Rate your experience to help the community stay high-quality!</p>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="faq-section">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-card">
+                <h4>Is my payment secure?</h4>
+                <p>Yes, we use industry-standard encryption. Your payment is held in escrow and only released once the job is marked as complete by you.</p>
+            </div>
+            <div class="faq-card">
+                <h4>Are the professionals vetted?</h4>
+                <p>Every service provider on ServiLocal must pass a background check and provide valid identification before they can list their services.</p>
+            </div>
+            <div class="faq-card">
+                <h4>What if I'm not satisfied?</h4>
+                <p>Our Happiness Guarantee ensures that if the job isn't done right, we will work with the pro to fix it or offer a full refund.</p>
+            </div>
+            <div class="faq-card">
+                <h4>How much does it cost?</h4>
+                <p>Searching and booking is free for users. You only pay the price quoted by the professional for the service provided.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 20px;">ServiLocal</div>
+                <p style="opacity: 0.7;">The world's most reliable platform to find local experts for any task. Reliable, vetted, and affordable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li>Home Repair</li>
+                    <li>Cleaning</li>
+                    <li>Wellness</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <ul>
+                    <li>Instagram</li>
+                    <li>Twitter</li>
+                    <li>LinkedIn</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.5;">
+            &copy; 2026 ServiLocal Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Reveal animation on scroll
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step-row').forEach(row => {
+            row.style.opacity = "0";
+            row.style.transform = "translateY(30px)";
+            row.style.transition = "all 0.8s ease-out";
+            observer.observe(row);
+        });
+    </script>
+</body>
+</html>

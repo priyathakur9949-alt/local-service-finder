@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiLocal | Premium Local Service Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #f59e0b;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 8% 140px;
+            background: radial-gradient(circle at top right, #eef2ff, #f8fafc);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #1e293b, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Search Bar GUI */
+        .search-box {
+            background: var(--white);
+            padding: 10px;
+            border-radius: 20px;
+            display: flex;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-field {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-right: 1px solid #eee;
+        }
+
+        .search-field:last-of-type { border-right: none; }
+
+        .search-field input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+        }
+
+        .btn-search {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-search:hover { background: var(--primary-hover); transform: scale(1.02); }
+
+        /* --- CATEGORIES --- */
+        .section-padding { padding: 80px 8%; }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .grid-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .category-item {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+
+        /* --- FEATURED SECTION --- */
+        .pro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pro-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pro-img {
+            height: 200px;
+            background: #cbd5e1;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .pro-content { padding: 20px; }
+        .pro-content h3 { margin-bottom: 5px; }
+        .pro-tag {
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .pro-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 60px 8% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; opacity: 0.7; cursor: pointer; }
+        .footer-col ul li:hover { opacity: 1; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .search-box { flex-direction: column; border-radius: 20px; }
+            .search-field { border-right: none; border-bottom: 1px solid #eee; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ServiLocal</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="category.html">Categories</a></li>
+            <li><a href="howitworks.html">How it Works</a></li>
+            <li><a href="listyourservices.html" class="btn-nav">List Your Service</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Your Neighborhood,<br>Hand-Delivered.</h1>
+        <p>Connect with the most trusted local professionals for everything from home repairs to personal wellness.</p>
+        
+        <div class="search-box">
+            <div class="search-field">
+                <input type="text" id="serviceQuery" placeholder="What are you looking for?">
+            </div>
+            <div class="search-field">
+                <input type="text" id="locationQuery" placeholder="City or Zip Code">
+            </div>
+            <button class="btn-search" onclick="runSearch()">Find Help</button>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <h2 class="section-title">Popular Categories</h2>
+        <div class="grid-categories">
+            <div class="category-item">
+                <span class="category-icon">🏠</span>
+                <strong>Cleaning</strong>
+                <p style="font-size: 0.8rem; color: gray;">120+ Pros</p>
+            </div>
+            <div class="category-item">
+                <span class="category-icon">⚡</span>
+                <strong>Electrician</strong>
+                <p style="font-size: 0.8rem; color: gray;">85+ Pros</p>
+            </div>
+            <div class="category-item">
+                <span class="category-icon">🛁</span>
+                <strong>Plumbing</strong>
+                <p style="font-size: 0.8rem; color: gray;">60+ Pros</p>
+            </div>
+            <div class="category-item">
+                <span class="category-icon">🌳</span>
+                <strong>Gardening</strong>
+                <p style="font-size: 0.8rem; color: gray;">45+ Pros</p>
+            </div>
+            <div class="category-item">
+                <span class="category-icon">🛡️</span>
+                <strong>Security</strong>
+                <p style="font-size: 0.8rem; color: gray;">30+ Pros</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f1f5f9;">
+        <h2 class="section-title">Featured Professionals</h2>
+        <div class="pro-grid">
+            <div class="pro-card">
+                <div class="pro-img" style="background: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80') center/cover;"></div>
+                <div class="pro-content">
+                    <span class="pro-tag">Electrician</span>
+                    <h3>John's Rapid Repairs</h3>
+                    <p style="color: var(--text-muted);">Master Electrician with 10+ years experience.</p>
+                    <div class="pro-info">
+                        <span>⭐ 4.9 (120 reviews)</span>
+                        <strong>$40/hr</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card">
+                <div class="pro-img" style="background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6958?auto=format&fit=crop&w=400&q=80') center/cover;"></div>
+                <div class="pro-content">
+                    <span class="pro-tag">Cleaning</span>
+                    <h3>Eco-Shine Services</h3>
+                    <p style="color: var(--text-muted);">Green cleaning for modern homes.</p>
+                    <div class="pro-info">
+                        <span>⭐ 4.8 (95 reviews)</span>
+                        <strong>$25/hr</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card">
+                <div class="pro-img" style="background: url('https://images.unsplash.com/photo-1595814433015-e6f5cd696144?auto=format&fit=crop&w=400&q=80') center/cover;"></div>
+                <div class="pro-content">
+                    <span class="pro-tag">Gardening</span>
+                    <h3>Urban Jungle Care</h3>
+                    <p style="color: var(--text-muted);">Landscape design and maintenance.</p>
+                    <div class="pro-info">
+                        <span>⭐ 5.0 (40 reviews)</span>
+                        <strong>$50/hr</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 20px;">ServiLocal</div>
+                <p style="opacity: 0.7;">The world's most reliable platform to find local experts for any task. Reliable, vetted, and affordable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li>Home Repair</li>
+                    <li>Cleaning</li>
+                    <li>Wellness</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <ul>
+                    <li>Instagram</li>
+                    <li>Twitter</li>
+                    <li>LinkedIn</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.5;">
+            &copy; 2026 ServiLocal Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        function runSearch() {
+            const service = document.getElementById('serviceQuery').value;
+            const location = document.getElementById('locationQuery').value;
+
+            if(!service || !location) {
+                alert("Please fill in both fields to find experts!");
+                return;
+            }
+
+            // UI Feedback
+            const btn = document.querySelector('.btn-search');
+            btn.innerText = "Searching...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                alert(`Success! Finding ${service} experts in ${location}...`);
+                btn.innerText = "Find Help";
+                btn.style.opacity = "1";
+            }, 1000);
+        }
+
+        // Add smooth reveal effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = "0 4px 20px rgba(0,0,0,0.1)";
+            } else {
+                nav.style.boxShadow = "none";
+            }
+        });
+    </script>
+</body>
+</html>

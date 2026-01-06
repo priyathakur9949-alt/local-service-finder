@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Categories | ServiLocal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); }
+
+        /* --- NAVIGATION (Consistent) --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 8%; background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; }
+        .btn-nav { background: var(--primary); color: white !important; padding: 0.6rem 1.5rem; border-radius: 10px; }
+
+        /* --- CATEGORY LAYOUT --- */
+        .category-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 40px 8%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            height: fit-content;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group { margin-bottom: 25px; }
+        .filter-group h4 { margin-bottom: 15px; font-size: 1rem; }
+        .filter-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; }
+        .filter-group input[type="checkbox"] { margin-right: 10px; accent-color: var(--primary); }
+
+        /* Results Area */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .service-img { height: 180px; background: #ddd; position: relative; }
+        .service-img img { width: 100%; height: 100%; object-fit: cover; }
+        .price-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: var(--white); padding: 5px 12px;
+            border-radius: 50px; font-weight: 700; font-size: 0.8rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .service-info { padding: 20px; }
+        .service-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .rating { color: #f59e0b; font-weight: 700; font-size: 0.9rem; }
+        .location { color: var(--text-muted); font-size: 0.85rem; margin-top: 5px; display: block; }
+        
+        .btn-view {
+            display: block; width: 100%; text-align: center;
+            padding: 12px; background: #f1f5f9; color: var(--text-main);
+            text-decoration: none; border-radius: 12px; margin-top: 15px;
+            font-weight: 600; transition: 0.2s;
+        }
+        .btn-view:hover { background: var(--primary); color: white; }
+
+        /* --- FOOTER (Consistent) --- */
+        footer { background: #1e293b; color: white; padding: 60px 8% 30px; margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 40px; }
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; opacity: 0.7; cursor: pointer; }
+
+        @media (max-width: 992px) {
+            .category-container { grid-template-columns: 1fr; }
+            .sidebar { display: none; } /* Hide filters on mobile for brevity */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">ServiLocal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="category.html">Categories</a></li>
+            <li><a href="howitworks.html">How it Works</a></li>
+            <li><a href="listyourservices.html" class="btn-nav">List Your Service</a></li>
+        </ul>
+    </nav>
+
+    <div class="category-container">
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid var(--border);">
+            
+            <div class="filter-group">
+                <h4>Service Type</h4>
+                <label><input type="checkbox" checked> Plumbers</label>
+                <label><input type="checkbox"> Electricians</label>
+                <label><input type="checkbox"> House Cleaning</label>
+                <label><input type="checkbox"> Painters</label>
+                <label><input type="checkbox"> Carpenters</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <label><input type="checkbox"> Budget ($)</label>
+                <label><input type="checkbox" checked> Mid-range ($$)</label>
+                <label><input type="checkbox"> Premium ($$$)</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Rating</h4>
+                <label><input type="radio" name="rate"> 4.5 & up</label>
+                <label><input type="radio" name="rate"> 4.0 & up</label>
+                <label><input type="radio" name="rate"> 3.5 & up</label>
+            </div>
+
+            <button class="btn-nav" style="width: 100%; border: none; cursor: pointer;">Apply Filters</button>
+        </aside>
+
+        <main>
+            <div class="results-header">
+                <h2>Plumbing Services in <span style="color: var(--primary);">New York</span></h2>
+                <select style="padding: 10px; border-radius: 8px; border: 1px solid var(--border);">
+                    <option>Sort by: Recommended</option>
+                    <option>Price: Low to High</option>
+                    <option>Top Rated</option>
+                </select>
+            </div>
+
+            <div class="category-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=80" alt="Service">
+                        <div class="price-badge">$45/hr</div>
+                    </div>
+                    <div class="service-info">
+                        <span class="rating">★ 4.9 (210 reviews)</span>
+                        <h3>Miller Plumbing Co.</h3>
+                        <span class="location">📍 Brooklyn, NY (2.4 miles away)</span>
+                        <a href="#" class="btn-view">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=500&q=80" alt="Service">
+                        <div class="price-badge">$60/hr</div>
+                    </div>
+                    <div class="service-info">
+                        <span class="rating">★ 4.8 (145 reviews)</span>
+                        <h3>Elite Leak Detection</h3>
+                        <span class="location">📍 Manhattan, NY (1.1 miles away)</span>
+                        <a href="#" class="btn-view">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=500&q=80" alt="Service">
+                        <div class="price-badge">$35/hr</div>
+                    </div>
+                    <div class="service-info">
+                        <span class="rating">★ 4.7 (89 reviews)</span>
+                        <h3>Quick-Fix Drains</h3>
+                        <span class="location">📍 Queens, NY (5.0 miles away)</span>
+                        <a href="#" class="btn-view">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=500&q=80" alt="Service">
+                        <div class="price-badge">$55/hr</div>
+                    </div>
+                    <div class="service-info">
+                        <span class="rating">★ 5.0 (32 reviews)</span>
+                        <h3>The Pipe Masters</h3>
+                        <span class="location">📍 Bronx, NY (8.2 miles away)</span>
+                        <a href="#" class="btn-view">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 20px;">ServiLocal</div>
+                <p style="opacity: 0.7;">The world's most reliable platform to find local experts for any task. Reliable, vetted, and affordable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul><li>About Us</li><li>Careers</li><li>Contact</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul><li>Home Repair</li><li>Cleaning</li><li>Wellness</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <ul><li>Instagram</li><li>Twitter</li><li>LinkedIn</li></ul>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.5;">
+            &copy; 2026 ServiLocal Inc. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
